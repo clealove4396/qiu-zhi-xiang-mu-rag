@@ -1,0 +1,19 @@
+{"id":"q01","question":"正式员工入职满一年后有几天年假？","answerable":true,"expected_sources":["leave-policy.md"],"expected_keywords":["10 天"]}
+{"id":"q02","question":"入职满五年后年假增加至多少天？","answerable":true,"expected_sources":["leave-policy.md"],"expected_keywords":["15 天"]}
+{"id":"q03","question":"未休年假最晚可以顺延到什么时候？","answerable":true,"expected_sources":["leave-policy.md"],"expected_keywords":["3 月 31 日"]}
+{"id":"q04","question":"每周最多可以远程办公几天？","answerable":true,"expected_sources":["remote-work.md"],"expected_keywords":["2 天"]}
+{"id":"q05","question":"远程办公的核心协作时段是几点到几点？","answerable":true,"expected_sources":["remote-work.md"],"expected_keywords":["10:30","16:30"]}
+{"id":"q06","question":"报销申请需要在费用发生后多少天内提交？","answerable":true,"expected_sources":["expense-policy.md"],"expected_keywords":["30 个自然日"]}
+{"id":"q07","question":"加班工作餐每人每餐报销上限是多少？","answerable":true,"expected_sources":["expense-policy.md"],"expected_keywords":["80 元"]}
+{"id":"q08","question":"其他城市出差住宿每晚报销上限是多少？","answerable":true,"expected_sources":["expense-policy.md"],"expected_keywords":["450 元"]}
+{"id":"q09","question":"新员工试用期一般是多长？","answerable":true,"expected_sources":["onboarding.md"],"expected_keywords":["3 个月"]}
+{"id":"q10","question":"接口返回 QW-4291 应该等待多久后重试？","answerable":true,"expected_sources":["api-handbook.md"],"expected_keywords":["3 秒"]}
+{"id":"q11","question":"创建工单的接口路径是什么？","answerable":true,"expected_sources":["api-handbook.md"],"expected_keywords":["/v2/tickets"]}
+{"id":"q12","question":"P0 级故障要求在几分钟内确认响应？","answerable":true,"expected_sources":["incident-response.md"],"expected_keywords":["5 分钟"]}
+{"id":"q13","question":"员工账号密码长度至少需要多少位？","answerable":true,"expected_sources":["security-policy.md"],"expected_keywords":["16 位"]}
+{"id":"q14","question":"默认分块大小是多少字符？","answerable":true,"expected_sources":["rag-notes.md"],"expected_keywords":["500 字符"]}
+{"id":"q15","question":"混合检索中默认的 RRF 融合常数 k 是多少？","answerable":true,"expected_sources":["rag-notes.md"],"expected_keywords":["60"]}
+{"id":"q16","question":"公司食堂每天几点开始供应午餐？","answerable":false,"expected_sources":[],"expected_keywords":[]}
+{"id":"q17","question":"这家公司什么时候在股票市场上市？","answerable":false,"expected_sources":[],"expected_keywords":[]}
+{"id":"q18","question":"员工可以带宠物来办公室上班吗？","answerable":false,"expected_sources":[],"expected_keywords":[]}
+{"id":"q19","question":"番茄炒蛋要放多少盐？","answerable":false,"expected_sources":[],"expected_keywords":[]}

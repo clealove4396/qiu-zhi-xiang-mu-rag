@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>求职项目 RAG · 可引用的文档问答</title>
+  <style>
+    :root {
+      --bg: #071521;
+      --panel: #0d2435;
+      --panel-2: #102d42;
+      --line: #21445c;
+      --text: #e8f4fb;
+      --muted: #8fb1c7;
+      --accent: #4fe0c0;
+      --accent-2: #78b7ff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--text);
+      font-family: "Segoe UI", "Microsoft YaHei", system-ui, sans-serif;
+      background:
+        radial-gradient(circle at 15% 10%, #123b52 0, transparent 34rem),
+        radial-gradient(circle at 90% 30%, #12304b 0, transparent 30rem),
+        var(--bg);
+    }
+    main { width: min(960px, calc(100% - 32px)); margin: 0 auto; padding: 56px 0 72px; }
+    .tag {
+      display: inline-block;
+      padding: 5px 11px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: var(--accent);
+      font-size: 13px;
+      letter-spacing: .04em;
+    }
+    h1 { margin: 16px 0 10px; font-size: clamp(30px, 5vw, 52px); letter-spacing: -.03em; }
+    .sub { color: var(--muted); line-height: 1.75; max-width: 760px; margin: 0 0 28px; }
+    .card {
+      background: linear-gradient(180deg, rgba(19, 53, 74, .92), rgba(12, 35, 51, .92));
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: 0 18px 50px rgba(0, 0, 0, .24);
+    }
+    textarea {
+      width: 100%;
+      min-height: 92px;
+      resize: vertical;
+      padding: 14px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: #081a28;
+      color: var(--text);
+      font: inherit;
+      font-size: 16px;
+      outline: none;
+    }
+    textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(79, 224, 192, .12); }
+    .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 12px; }
+    select, button { font: inherit; border-radius: 10px; }
+    select {
+      background: #081a28;
+      color: var(--text);
+      border: 1px solid var(--line);
+      padding: 10px 12px;
+    }
+    button {
+      margin-left: auto;
+      border: 0;
+      cursor: pointer;
+      padding: 11px 22px;
+      font-weight: 700;
+      color: #05261f;
+      background: linear-gradient(135deg, var(--accent), #8df7d4);
+    }
+    button:disabled { opacity: .55; cursor: wait; }
+    .examples { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    .chip {
+      cursor: pointer;
+      color: var(--accent-2);
+      background: rgba(120, 183, 255, .08);
+      border: 1px solid rgba(120, 183, 255, .22);
+      border-radius: 999px;
+      padding: 6px 11px;
+      font-size: 13px;
+    }
+    .status { min-height: 22px; margin: 18px 0 8px; color: var(--muted); font-size: 14px; }
+    .answer { white-space: pre-wrap; line-height: 1.85; font-size: 18px; }
+    .abstain { color: #ffd28a; }
+    h2 { font-size: 15px; color: var(--muted); margin: 24px 0 10px; font-weight: 600; }
+    .sources { display: grid; gap: 10px; }
+    .source {
+      padding: 13px 15px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: rgba(6, 23, 36, .62);
+    }
+    .source b { color: var(--accent); }
+    .source small { display: block; color: var(--muted); margin: 4px 0 8px; word-break: break-all; }
+    .source p { margin: 0; white-space: pre-wrap; line-height: 1.65; font-size: 14px; }
+    .hidden { display: none; }
+    footer { color: var(--muted); font-size: 13px; line-height: 1.7; margin-top: 20px; }
+    code { color: var(--accent-2); }
+  </style>
+</head>
+<body>
+<main>
+  <span class="tag">求职作品集 · 不是说生产级</span>
+  <h1>可引用的中文 RAG</h1>
+  <p class="sub">
+    结构感知切块 · 稠密检索 + BM25 · RRF 融合 · 可选重排 · 来源引用 · 证据不足拒答。
+    回答来自当前加载的示例文档，点开来源可以核对原文。
+  </p>
+
+  <section class="card">
+    <textarea id="question" placeholder="例如：正式员工入职满一年后有几天年假？"></textarea>
+    <div class="row">
+      <select id="mode">
+        <option value="hybrid">hybrid：稠密 + BM25 + RRF</option>
+        <option value="dense">dense：仅向量</option>
+        <option value="sparse">sparse：仅 BM25</option>
+      </select>
+      <button id="askButton" type="button">提问</button>
+    </div>
+    <div class="examples">
+      <span class="chip">年假有多少天？</span>
+      <span class="chip">远程办公一周可以几天？</span>
+      <span class="chip">QW-4291 是什么意思？</span>
+      <span class="chip">公司食堂几点开饭？</span>
+    </div>
+  </section>
+
+  <div id="status" class="status"></div>
+  <section id="result" class="card hidden">
+    <div id="answer" class="answer"></div>
+    <h2>检索证据</h2>
+    <div id="sources" class="sources"></div>
+  </section>
+  <footer>
+    API：<code>POST /ask</code>、<code>POST /search</code>、<code>GET /health</code>。
+    本项目默认离线使用哈希向量和抽取式回答；配置大模型后可切换为更自然的生成。
+  </footer>
+</main>
+<script>
+  const button = document.getElementById("askButton");
+  const question = document.getElementById("question");
+  const mode = document.getElementById("mode");
+  const status = document.getElementById("status");
+  const result = document.getElementById("result");
+  const answer = document.getElementById("answer");
+  const sources = document.getElementById("sources");
+
+  document.querySelectorAll(".chip").forEach((chip) => {
+    chip.addEventListener("click", () => {
+      question.value = chip.textContent;
+      question.focus();
+    });
+  });
+
+  function escapeHtml(value) {
+    return value.replace(/[&<>"']/g, (char) => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+    }[char]));
+  }
+
+  async function ask() {
+    const text = question.value.trim();
+    if (!text) {
+      status.textContent = "先写个问题嘛。";
+      return;
+    }
+    button.disabled = true;
+    status.textContent = "检索中…";
+    result.classList.add("hidden");
+    try {
+      const response = await fetch("/ask", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ question: text, mode: mode.value })
+      });
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.detail || "请求失败");
+      status.textContent = data.abstained ? "证据不足，已拒答。" : `找到 ${data.citations.length} 条证据。`;
+      answer.textContent = data.answer;
+      answer.className = "answer" + (data.abstained ? " abstain" : "");
+      sources.innerHTML = data.citations.map((source) => `
+        <article class="source">
+          <b>[${source.rank}] ${escapeHtml(source.source)}</b>
+          <small>${escapeHtml(source.heading || "正文")} · chunk ${source.chunk_index} · score ${source.score}</small>
+          <p>${escapeHtml(source.text)}</p>
+        </article>
+      `).join("");
+      result.classList.remove("hidden");
+    } catch (error) {
+      status.textContent = "出错了：" + error.message;
+    } finally {
+      button.disabled = false;
+    }
+  }
+
+  button.addEventListener("click", ask);
+  question.addEventListener("keydown", (event) => {
+    if ((event.ctrlKey || event.metaKey) && event.key === "Enter") ask();
+  });
+</script>
+</body>
+</html>
