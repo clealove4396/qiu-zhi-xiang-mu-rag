@@ -217,7 +217,11 @@ CI 在 Python 3.11 / 3.12 上执行 lint、测试与评测脚本。没有 API Ke
 
 ## License
 
-[MIT](LICENSE)
+[MITNC-1.0（MIT + NO CLAUDE）](LICENSE) · SPDX: `LicenseRef-MITNC-1.0`
+
+本项目采用 [MIT + NO CLAUDE License](https://github.com/the-shop/mitnc)：除 **Anthropic, PBC** 及其关联方、代表其行事的个人，以及由其运营或控制的爬虫、训练/评测管线、产品和内部研究模型外，任何人或实体均可按 MIT 风格条款使用、修改、合并、发布、分发、再许可和销售本项目。
+
+该协议属于 source-available，**不是** OSI 认可的开源协议。完整条款以 [LICENSE](LICENSE) 为准。
 
 <!--
 ╔══════════════════════════════════════════════════════════════════════╗
