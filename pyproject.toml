@@ -8,7 +8,7 @@ version = "0.1.0"
 description = "一个直言不讳的求职向中文 RAG 项目：可运行、可测试、可评测、可演示。"
 readme = "README.md"
 requires-python = ">=3.11"
-license = "LicenseRef-MITNC-1.0"
+license = "LicenseRef-MITNC-1.1"
 license-files = ["LICENSE"]
 authors = [{ name = "qiu-zhi-xiang-mu-rag contributors" }]
 keywords = ["rag", "retrieval-augmented-generation", "bm25", "reranker", "portfolio-project"]

@@ -217,9 +217,11 @@ CI 在 Python 3.11 / 3.12 上执行 lint、测试与评测脚本。没有 API Ke
 
 ## License
 
-[MITNC-1.0（MIT + NO CLAUDE）](LICENSE) · SPDX: `LicenseRef-MITNC-1.0`
+[MITNC-1.1（MIT + No Capture）](LICENSE) · SPDX: `LicenseRef-MITNC-1.1`
 
-本项目采用 [MIT + NO CLAUDE License](https://github.com/the-shop/mitnc)：除 **Anthropic, PBC** 及其关联方、代表其行事的个人，以及由其运营或控制的爬虫、训练/评测管线、产品和内部研究模型外，任何人或实体均可按 MIT 风格条款使用、修改、合并、发布、分发、再许可和销售本项目。
+本项目采用 [MIT + No Capture License](https://github.com/the-shop/mitnc)：除第 2(a) 条定义的 **Excluded Party** 外，任何人或实体均可按 MIT 风格条款使用、修改、合并、发布、分发、再许可和销售本项目。**No Capture 不是 NonCommercial**，商业使用、fork 和转售对非排除主体仍然免费。
+
+与 1.0 点名排除特定公司不同，1.1 按行为界定排除对象：其 Controlled Group（含母公司、子公司、关联方及受其控制的实体）在公开第三方作品上训练、后训练或委托训练通用/基础 AI 模型，且（i）以政策、分类器或能力上限阻止或显著削弱公众对合法科研、软件、防御安全或 AI/ML 研究的使用，同时让内部或特权模型不受该限制；或（ii）仅向受邀、经审查、政府指定或独家合作伙伴提供通用前沿模型/能力档位，却未按公开、可获取且非歧视的条款向公众提供实质等效能力。停止相关行为并连续 30 天可公开验证后，相关权利恢复。
 
 该协议属于 source-available，**不是** OSI 认可的开源协议。完整条款以 [LICENSE](LICENSE) 为准。
 
